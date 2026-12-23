@@ -8,12 +8,13 @@
 #include "config.h"
 
 #include <QFile>
-#include <QProcess>
 #include <QSaveFile>
 #include <KAuth/HelperSupport>
 #include <KLocalizedString>
 #include <pwd.h>
 
+#include "commandrun.h"
+#include "helpertimeouts.h"
 #include "iniedit.h"
 
 KAuth::ActionReply AuthHelper::addfacemodel(const QVariantMap &args)
@@ -30,8 +31,13 @@ KAuth::ActionReply AuthHelper::addfacemodel(const QVariantMap &args)
 
 KAuth::ActionReply AuthHelper::removefacemodel(const QVariantMap &args)
 {
-    QString modelID = args[QStringLiteral("modelID")].toString();
-    QStringList params{ QStringLiteral("remove"), modelID, QStringLiteral("-y") };
+    // a number and nothing else, howdy would take "--" or "-h" for an option
+    bool validId = false;
+    const uint modelID = args[QStringLiteral("modelID")].toUInt(&validId);
+    if (!validId) {
+        return error(i18n("Invalid face model"));
+    }
+    QStringList params{ QStringLiteral("remove"), QString::number(modelID), QStringLiteral("-y") };
     return invokeForCallingUser(params);
 }
 
@@ -51,8 +57,13 @@ KAuth::ActionReply AuthHelper::addotherfacemodel(const QVariantMap &args)
 KAuth::ActionReply AuthHelper::removeotherfacemodel(const QVariantMap &args)
 {
     QString userName = args[QStringLiteral("userName")].toString();
-    QString modelID = args[QStringLiteral("modelID")].toString();
-    QStringList params{ QStringLiteral("remove"), modelID, QStringLiteral("-y") };
+    // a number and nothing else, howdy would take "--" or "-h" for an option
+    bool validId = false;
+    const uint modelID = args[QStringLiteral("modelID")].toUInt(&validId);
+    if (!validId) {
+        return error(i18n("Invalid face model"));
+    }
+    QStringList params{ QStringLiteral("remove"), QString::number(modelID), QStringLiteral("-y") };
     return invokeForUser(userName, params);
 }
 
@@ -127,32 +138,19 @@ KAuth::ActionReply AuthHelper::invokeForUser(QString userName, QStringList param
 
     // Absolute path: the helper is started by D-Bus with an almost empty
     // environment, and a PATH lookup as root is not wanted anyway.
-    QString command = QStringLiteral(HOWDY_COMMAND);
-    QProcess howdy;
-    howdy.start(command, params);
-    howdy.waitForStarted();
-    howdy.waitForReadyRead();
+    const auto result = CommandRun::run(QStringLiteral(HOWDY_COMMAND), params, message.toUtf8(), HelperTimeouts::HOWDY_MS);
 
-    if (howdy.exitCode()) {
+    switch (result.outcome) {
+    case CommandRun::Outcome::Success:
+        return KAuth::ActionReply::SuccessReply();
+    case CommandRun::Outcome::NotStarted:
         return error(i18n("Howdy is not installed correctly"));
+    case CommandRun::Outcome::TimedOut:
+        return error(i18n("Howdy took too long and was stopped"));
+    case CommandRun::Outcome::Failed:
+        break;
     }
-
-    if (message.length() != 0) {
-        howdy.write(message.toUtf8());
-        howdy.waitForBytesWritten();
-        howdy.closeWriteChannel();
-    }
-
-    howdy.waitForFinished();
-
-    QString replyFromCommand(QString::fromLocal8Bit(howdy.readAllStandardOutput()));
-    QStringList linesofReply = replyFromCommand.split(QStringLiteral("\n"));
-    QString replyMessage = linesofReply.at(linesofReply.size() - 2);
-
-    if (howdy.exitCode()) {
-        return error(replyMessage);
-    }
-    return KAuth::ActionReply::SuccessReply();
+    return error(result.reason.isEmpty() ? i18n("Howdy stopped without giving a reason") : result.reason);
 }
 
 KAuth::ActionReply AuthHelper::invokeForCallingUser(QStringList params, QString message)

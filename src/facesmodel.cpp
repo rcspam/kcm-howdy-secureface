@@ -6,6 +6,7 @@
 
 #include "facesmodel.h"
 #include "config.h"
+#include "helpertimeouts.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -181,6 +182,7 @@ void FacesModel::addFace(QString modelName)
     KAuth::Action addAction(QStringLiteral("org.kde.kcontrol.kcmhowdy.addfacemodel"));
     addAction.setHelperId(QStringLiteral("org.kde.kcontrol.kcmhowdy"));
     addAction.setArguments(args);
+    addAction.setTimeout(HelperTimeouts::ACTION_MS);
 
     actionAddFace(addAction);
 }
@@ -194,6 +196,7 @@ void FacesModel::addOtherFace(QString userName, QString modelName)
     KAuth::Action addAction(QStringLiteral("org.kde.kcontrol.kcmhowdy.addotherfacemodel"));
     addAction.setHelperId(QStringLiteral("org.kde.kcontrol.kcmhowdy"));
     addAction.setArguments(args);
+    addAction.setTimeout(HelperTimeouts::ACTION_MS);
 
     actionAddFace(addAction);
 }
@@ -208,6 +211,7 @@ void FacesModel::removeFace(int row)
     KAuth::Action removeAction(QStringLiteral("org.kde.kcontrol.kcmhowdy.removefacemodel"));
     removeAction.setHelperId(QStringLiteral("org.kde.kcontrol.kcmhowdy"));
     removeAction.setArguments(args);
+    removeAction.setTimeout(HelperTimeouts::ACTION_MS);
 
     actionRemoveFace(removeAction);
 }
@@ -223,6 +227,7 @@ void FacesModel::removeOtherFace(QString userName, int row)
     KAuth::Action removeAction(QStringLiteral("org.kde.kcontrol.kcmhowdy.removeotherfacemodel"));
     removeAction.setHelperId(QStringLiteral("org.kde.kcontrol.kcmhowdy"));
     removeAction.setArguments(args);
+    removeAction.setTimeout(HelperTimeouts::ACTION_MS);
 
     actionRemoveFace(removeAction);
 }

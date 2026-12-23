@@ -23,6 +23,18 @@ msgstr "Impossible d'écrire le fichier de configuration sur le disque"
 msgid "Howdy is not installed correctly"
 msgstr "Howdy n'est pas installé correctement"
 
+#: auth_helper.cpp
+msgid "Invalid face model"
+msgstr "Modèle de visage invalide"
+
+#: auth_helper.cpp
+msgid "Howdy took too long and was stopped"
+msgstr "Howdy a mis trop de temps et a été arrêté"
+
+#: auth_helper.cpp
+msgid "Howdy stopped without giving a reason"
+msgstr "Howdy s'est arrêté sans donner de raison"
+
 #: auth_helper.cpp:144 usersmodel.cpp:76
 msgid "Unable to get user data"
 msgstr "Impossible d'obtenir les données de l'utilisateur"
