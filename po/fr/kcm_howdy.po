@@ -449,10 +449,6 @@ msgstr "Messages :"
 msgid "Announce the face scan"
 msgstr "Annoncer la recherche du visage"
 
-#: ui/SettingsPage.qml:261
-msgid "Tell when no face was recognized in time"
-msgstr "Signaler quand aucun visage n'a été reconnu à temps"
-
 #: ui/SettingsPage.qml:266
 msgid "Show who was recognized"
 msgstr "Afficher qui a été reconnu"

@@ -34,7 +34,6 @@ KCM.ScrollViewKCM {
     property bool useCnn: false
     property bool howdyDisabled: false
     property bool detectionNotice: false
-    property bool timeoutNotice: true
     property bool noConfirmation: false
     property bool abortIfSsh: true
     property bool abortIfLidClosed: true
@@ -115,14 +114,6 @@ KCM.ScrollViewKCM {
         listenValue: root.detectionNotice
     }
 
-    property var cfg_timeoutNotice: ConfigValue {
-        branch: "core/"
-        name: "timeout_notice"
-        type: cfgBoolean
-        defaultValue: true
-        listenValue: root.timeoutNotice
-    }
-
     property var cfg_noConfirmation: ConfigValue {
         branch: "core/"
         name: "no_confirmation"
@@ -176,7 +167,6 @@ KCM.ScrollViewKCM {
         useCnn = cfg_useCnn.value
         howdyDisabled = cfg_disabled.value
         detectionNotice = cfg_detectionNotice.value
-        timeoutNotice = cfg_timeoutNotice.value
         noConfirmation = cfg_noConfirmation.value
         abortIfSsh = cfg_abortIfSsh.value
         abortIfLidClosed = cfg_abortIfLidClosed.value

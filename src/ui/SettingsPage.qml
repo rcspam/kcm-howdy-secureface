@@ -257,11 +257,8 @@ KCM.SimpleKCM {
                 checked: page.host.detectionNotice
                 onToggled: page.host.detectionNotice = checked
             }
-            QQC2.CheckBox {
-                text: i18n("Tell when no face was recognized in time")
-                checked: page.host.timeoutNotice
-                onToggled: page.host.timeoutNotice = checked
-            }
+            // timeout_notice of config.ini has no checkbox: the PAM module of
+            // Howdy does not read it up to 3.0.2 and always sends the message
             QQC2.CheckBox {
                 text: i18n("Show who was recognized")
                 checked: !page.host.noConfirmation
