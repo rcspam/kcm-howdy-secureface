@@ -57,6 +57,23 @@ inline Face faceCircle(long left, long top, long right, long bottom)
     return face;
 }
 
+// Howdy resizes every frame to this height before it looks for a face,
+// smaller frames included. Returns the factor from camera to analysed pixels.
+inline double analysisScale(int frameHeight, int maxHeight)
+{
+    if (frameHeight <= 0 || maxHeight <= 0) return 1;
+    return double(maxHeight) / frameHeight;
+}
+
+// A face found in the analysed frame, back in camera pixels
+inline Face toFramePixels(Face face, double scale)
+{
+    face.x /= scale;
+    face.y /= scale;
+    face.r /= scale;
+    return face;
+}
+
 // Howdy accepts a face when distance * 10 is below its certainty setting.
 // An index below 0 means the requested model was not found.
 inline Match classify(int index, double distance, double certainty)

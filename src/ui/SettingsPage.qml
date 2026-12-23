@@ -221,7 +221,7 @@ KCM.SimpleKCM {
             }
             QQC2.Label {
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 20
-                text: i18n("Taller frames are scaled down before analysis. Lower is faster.")
+                text: i18n("Frames are scaled to this height before analysis. Lower is faster.")
                 font: Kirigami.Theme.smallFont
                 wrapMode: Text.WordWrap
                 opacity: 0.7

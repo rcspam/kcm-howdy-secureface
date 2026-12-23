@@ -46,6 +46,7 @@ Changes:
 - the camera list keeps the stable `/dev/v4l/by-path` link that Howdy advises, and follows cameras plugged in or out
 - an optional head nod after recognition (Howdy's `nod` rubber stamp)
 - saving changes only the edited lines of `config.ini` and keeps the rest of the file
+- the preview looks for faces at the same height as Howdy (`max_height`)
 - a French translation
 
 ### Installing Howdy 3 from source

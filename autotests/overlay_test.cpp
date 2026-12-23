@@ -21,6 +21,25 @@ private Q_SLOTS:
         QCOMPARE(face.match, Overlay::Match::Unchecked);
     }
 
+    void analysisUsesHowdysHeight()
+    {
+        QCOMPARE(Overlay::analysisScale(360, 180), 0.5);
+        // Howdy enlarges the smaller frames too
+        QCOMPARE(Overlay::analysisScale(240, 480), 2.0);
+        QCOMPARE(Overlay::analysisScale(360, 360), 1.0);
+        // no frame yet, or a setting that makes no sense
+        QCOMPARE(Overlay::analysisScale(0, 320), 1.0);
+        QCOMPARE(Overlay::analysisScale(360, 0), 1.0);
+    }
+
+    void facesGoBackToFramePixels()
+    {
+        const Overlay::Face face = Overlay::toFramePixels(Overlay::faceCircle(50, 25, 100, 75), 0.5);
+        QCOMPARE(face.x, 150.0);
+        QCOMPARE(face.y, 100.0);
+        QCOMPARE(face.r, 60.0);
+    }
+
     void classifyMatch_data()
     {
         QTest::addColumn<int>("index");

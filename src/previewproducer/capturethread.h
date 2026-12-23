@@ -25,6 +25,7 @@ public:
     bool isLooping() { return m_looping.load(); }
     void setDarkThreshold(int threshold) { m_darkThreshold.store(threshold); }
     void setCertainty(double certainty) { m_certainty.store(certainty); }
+    void setMaxHeight(int height) { m_maxHeight.store(height); }
     void setUserName(QString userName);
     void selectModel(int modelId) { m_selectModel.store(modelId); }
     void stopCaptureSync();
@@ -49,6 +50,7 @@ private:
     std::atomic<bool> m_looping;
     std::atomic<int> m_darkThreshold;
     std::atomic<double> m_certainty;
+    std::atomic<int> m_maxHeight;
     std::atomic<int> m_selectModel;
 };
 

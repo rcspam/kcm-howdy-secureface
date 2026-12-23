@@ -45,6 +45,7 @@ CaptureThread::CaptureThread(QMutex *lock, QObject *parent) :
     // holds no defined value before C++20, and 0 marks every IR frame as dark
     m_darkThreshold(60),
     m_certainty(3.5),
+    m_maxHeight(320),
     m_selectModel(-1)
 {}
 
@@ -330,9 +331,20 @@ void CaptureThread::run()
             if (!recognition.busy() && pacer.due(clock.elapsed())) {
                 recognitionStale = false;
                 // copies: the loop reads the next frames into these while the job runs
-                recognition.start([this, &faceHelper, &clock, grey = greyFrame.clone(), orig = origFrame.clone()] {
+                recognition.start([this, &faceHelper, &clock, grey = greyFrame.clone(), orig = origFrame.clone()]() mutable {
                     Recognition result;
                     result.start = clock.elapsed();
+
+                    // the size Howdy works on, a face too small there is not found here either
+                    const double scale = Overlay::analysisScale(grey.rows, m_maxHeight.load());
+                    if (scale != 1) {
+                        cv::Mat resized;
+                        cv::resize(grey, resized, {}, scale, scale, cv::INTER_AREA);
+                        grey = resized;
+                        cv::Mat resizedOrig;
+                        cv::resize(orig, resizedOrig, {}, scale, scale, cv::INTER_AREA);
+                        orig = resizedOrig;
+                    }
 
                     dlib::array2d<uint8_t> greyImg;
                     dlib::assign_image(greyImg, dlib::cv_image<uint8_t>(grey));
@@ -345,7 +357,7 @@ void CaptureThread::run()
                     auto faceLocations = faceHelper.detectFaces(greyImg);
 
                     for (auto &loc : faceLocations) {
-                        auto face = Overlay::faceCircle(loc.left(), loc.top(), loc.right(), loc.bottom());
+                        auto face = Overlay::toFramePixels(Overlay::faceCircle(loc.left(), loc.top(), loc.right(), loc.bottom()), scale);
 
                         if (faceHelper.matchNeeded()) {
                             auto match = faceHelper.matchFace(rgbImg, loc, m_selectModel.load());

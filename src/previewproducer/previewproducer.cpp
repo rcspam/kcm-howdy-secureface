@@ -121,6 +121,11 @@ void PreviewProducer::setCertainty(double certainty)
     m_capturer->setCertainty(certainty);
 }
 
+void PreviewProducer::setMaxHeight(int height)
+{
+    m_capturer->setMaxHeight(height);
+}
+
 void PreviewProducer::setUserName(QString userName)
 {
     m_capturer->setUserName(userName);

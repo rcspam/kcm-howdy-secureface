@@ -414,8 +414,8 @@ msgid "%1 px"
 msgstr "%1 px"
 
 #: ui/SettingsPage.qml:224
-msgid "Taller frames are scaled down before analysis. Lower is faster."
-msgstr ""
+msgid "Frames are scaled to this height before analysis. Lower is faster."
+msgstr "Les images sont ramenées à cette hauteur avant l'analyse. Plus bas, c'est plus rapide."
 "Les images plus hautes sont réduites avant l'analyse. Plus bas, c'est plus "
 "rapide."
 

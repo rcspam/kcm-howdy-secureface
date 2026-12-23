@@ -189,6 +189,7 @@ KCM.ScrollViewKCM {
         kcm.previewProducer.setVideoPath(devicePath)
         kcm.previewProducer.setDarkThreshold(darkThreshold)
         kcm.previewProducer.setCertainty(certainty)
+        kcm.previewProducer.setMaxHeight(maxHeight)
     }
 
     function setPreviewUser(userName) {
@@ -224,6 +225,7 @@ KCM.ScrollViewKCM {
     }
     onDarkThresholdChanged: kcm.previewProducer.setDarkThreshold(darkThreshold)
     onCertaintyChanged: kcm.previewProducer.setCertainty(certainty)
+    onMaxHeightChanged: kcm.previewProducer.setMaxHeight(maxHeight)
 
     property string errorString: kcm.errorString
     property bool enableOnboarding: kcm.enableOnboarding
