@@ -1,5 +1,6 @@
 [Domain]
 Name=Howdy
+Name[fr]=Howdy
 Name[ru]=Howdy
 Name[x-test]=xxHowdyxx
 Icon=howdy
@@ -7,9 +8,11 @@ URL=https://gitlab.com/golubevan/kcm-howdy
 
 [org.kde.kcontrol.kcmhowdy.removefacemodel]
 Name=Remove Face Model
+Name[fr]=Supprimer un modèle de visage
 Name[ru]=Удалить модель лица
 Name[x-test]=xxRemove Face Modelxx
 Description=Remove face model
+Description[fr]=Supprimer un modèle de visage
 Description[ru]=Удалить модель лица
 Description[x-test]=xxRemove face modelxx
 Policy=auth_self
@@ -17,9 +20,11 @@ Persistence=session
 
 [org.kde.kcontrol.kcmhowdy.addfacemodel]
 Name=Add Face Model
+Name[fr]=Ajouter un modèle de visage
 Name[ru]=Добавить модель лица
 Name[x-test]=xxAdd Face Modelxx
 Description=Scan a new face model
+Description[fr]=Numériser un nouveau modèle de visage
 Description[ru]=Отсканировать новую модель лица
 Description[x-test]=xxScan a new face modelxx
 Policy=auth_self
@@ -27,9 +32,11 @@ Persistence=session
 
 [org.kde.kcontrol.kcmhowdy.removeotherfacemodel]
 Name=Remove Other User Face Model
+Name[fr]=Supprimer un modèle de visage d'un autre utilisateur
 Name[ru]=Удалить модель лица другого пользователя
 Name[x-test]=xxRemove Other User Face Modelxx
 Description=Remove other user face model
+Description[fr]=Supprimer un modèle de visage d'un autre utilisateur
 Description[ru]=Удалить модель лица другого пользователя
 Description[x-test]=xxRemove other user face modelxx
 Policy=auth_admin
@@ -37,9 +44,11 @@ Persistence=session
 
 [org.kde.kcontrol.kcmhowdy.addotherfacemodel]
 Name=Add Other User Face Model
+Name[fr]=Ajouter un modèle de visage pour un autre utilisateur
 Name[ru]=Добавить модель лица другого пользователя
 Name[x-test]=xxAdd Other User Face Modelxx
 Description=Scan a new face model for another user
+Description[fr]=Numériser un nouveau modèle de visage pour un autre utilisateur
 Description[ru]=Отсканировать новую модель лица для другого пользователя
 Description[x-test]=xxScan a new face model for another userxx
 Policy=auth_admin
@@ -47,9 +56,11 @@ Persistence=session
 
 [org.kde.kcontrol.kcmhowdy.saveconfig]
 Name=Save Settings
+Name[fr]=Enregistrer les réglages
 Name[ru]=Сохранить параметры
 Name[x-test]=xxSave Settingsxx
 Description=Save Settings in Howdy config file
+Description[fr]=Enregistrer les réglages dans le fichier de configuration de Howdy
 Description[ru]=Сохранить настройки в конфигурационном файле Howdy
 Description[x-test]=xxSave Settings in Howdy config filexx
 Policy=auth_admin
