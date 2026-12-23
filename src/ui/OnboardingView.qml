@@ -55,7 +55,10 @@ ColumnLayout {
                     model: kcm.camModel.emptyItemProxy
                     maxComboWidth: viewSelectCameraPreview.width
                     maxPopupWidth: viewSelectCamera.width - x - kcm.gridUnit
-                    onCurrentValueChanged: kcm.previewProducer.setVideoPath(currentValue)
+                    onCurrentValueChanged: {
+                        kcm.previewProducer.setVideoPath(currentValue)
+                        root.captureError = false
+                    }
                 }
             }
 

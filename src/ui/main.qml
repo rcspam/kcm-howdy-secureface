@@ -213,10 +213,15 @@ KCM.ScrollViewKCM {
     // Every visible Preview counts itself in, capture runs while one is shown.
     // Scanning a face hides the preview, which frees the camera for howdy.
     property int previewUsers: 0
+    // stops the previews until a retry, another camera or another page
     property bool captureError: false
     onPreviewUsersChanged: kcm.previewProducer.capturing = previewUsers > 0
 
-    onDevicePathChanged: kcm.previewProducer.setVideoPath(devicePath)
+    onDevicePathChanged: {
+        kcm.previewProducer.setVideoPath(devicePath)
+        // another camera may work, after the path: this starts the capture
+        captureError = false
+    }
     onDarkThresholdChanged: kcm.previewProducer.setDarkThreshold(darkThreshold)
     onCertaintyChanged: kcm.previewProducer.setCertainty(certainty)
 

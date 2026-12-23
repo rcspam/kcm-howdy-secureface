@@ -187,6 +187,10 @@ msgstr "Erreur de chargement du fichier de configuration :"
 msgid "Save settings failed:"
 msgstr "Échec de l'enregistrement des réglages :"
 
+#: ui/Preview.qml
+msgid "Try Again"
+msgstr "Réessayer"
+
 #: ui/main.qml:493
 msgid "Error create faces model:"
 msgstr "Erreur de création de la liste des modèles :"

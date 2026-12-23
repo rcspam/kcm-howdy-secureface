@@ -92,7 +92,7 @@ KCM.SimpleKCM {
 
             QQC2.CheckBox {
                 text: i18n("Show the camera preview")
-                checked: page.showPreview && !page.host.captureError
+                checked: page.showPreview
                 onToggled: {
                     page.showPreview = checked
                     if (checked) page.host.captureError = false

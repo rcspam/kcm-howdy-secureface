@@ -64,7 +64,11 @@ Rectangle {
     }
 
     onActiveChanged: updateCount()
-    Component.onCompleted: updateCount()
+    Component.onCompleted: {
+        // a page that opens tries the camera again
+        if (host && host.previewUsers === 0) host.captureError = false
+        updateCount()
+    }
     Component.onDestruction: if (counted && host) host.previewUsers -= 1
 
     Item {
@@ -209,6 +213,14 @@ Rectangle {
             anchors.fill: videoOut
             visible: !preview.active
             color: "black"
+        }
+
+        QQC2.Button {
+            anchors.centerIn: parent
+            visible: preview.enabled === true && host !== null && host.captureError
+            text: i18n("Try Again")
+            icon.name: "view-refresh"
+            onClicked: host.captureError = false
         }
 
         QQC2.BusyIndicator {
