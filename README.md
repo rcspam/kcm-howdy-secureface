@@ -45,6 +45,7 @@ Changes:
 - a facial authentication switch on top of the sidebar, for every account
 - the camera list keeps the stable `/dev/v4l/by-path` link that Howdy advises, and follows cameras plugged in or out
 - an optional head nod after recognition (Howdy's `nod` rubber stamp)
+- saving changes only the edited lines of `config.ini` and keeps the rest of the file
 - a French translation
 
 ### Installing Howdy 3 from source

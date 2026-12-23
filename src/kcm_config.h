@@ -7,6 +7,7 @@
 #pragma once
 
 #include <QMap>
+#include <QSet>
 #include <QVariant>
 
 class KQuickManagedConfigModule;
@@ -44,5 +45,7 @@ private:
     QString m_filename;
     Config m_storedConfig;
     Config m_updatedConfig;
+    // shown with their default value, written with the next save
+    QSet<QString> m_missingKeys;
     double m_nodTimeout = -1;
 };

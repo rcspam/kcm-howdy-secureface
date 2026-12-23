@@ -41,6 +41,7 @@ void KcmConfig::storeDefaultValue(QString url, QVariant value)
 {
     if (!m_storedConfig.contains(url)) {
         m_storedConfig[url] = value.toString();
+        m_missingKeys.insert(url);
     }
 }
 
@@ -64,6 +65,7 @@ void KcmConfig::load()
     mINI::INIStructure ini;
     m_storedConfig.clear();
     m_updatedConfig.clear();
+    m_missingKeys.clear();
 
     QFile raw(m_filename);
     m_nodTimeout = raw.open(QIODevice::ReadOnly) ? StampRules::nodTimeout(StampRules::parse(QString::fromUtf8(raw.readAll()))) : -1;
@@ -90,13 +92,16 @@ static QString deniedIfEmpty(QString errorString)
 
 bool KcmConfig::save()
 {
+    // Only what changed: the rest of the file may have been edited by hand
+    // since it was loaded
     QVariantMap args;
-    for (auto i = m_storedConfig.begin(); i != m_storedConfig.end(); ++i) {
-        args[i.key()] = i.value();
+    for (const QString &key : std::as_const(m_missingKeys)) {
+        args[key] = m_storedConfig.value(key);
     }
-    // overwrite the changed values, if any
-    for (auto i = m_updatedConfig.begin(); i != m_updatedConfig.end(); ++i) {
-        args[i.key()] = i.value();
+    for (auto i = m_updatedConfig.cbegin(); i != m_updatedConfig.cend(); ++i) {
+        if (m_missingKeys.contains(i.key()) || m_storedConfig.value(i.key()) != i.value()) {
+            args[i.key()] = i.value();
+        }
     }
 
     KAuth::Action saveAction(QStringLiteral("org.kde.kcontrol.kcmhowdy.saveconfig"));
@@ -116,6 +121,7 @@ bool KcmConfig::save()
         for (auto i = m_updatedConfig.begin(); i != m_updatedConfig.end(); ++i) {
             m_storedConfig[i.key()] = i.value();
         }
+        m_missingKeys.clear();
         client()->setNeedsSave(false);
         return true;
     }

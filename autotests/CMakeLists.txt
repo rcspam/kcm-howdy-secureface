@@ -43,3 +43,9 @@ ecm_add_test(backgroundtask_test.cpp
     LINK_LIBRARIES Qt6::Core Qt6::Test
 )
 target_include_directories(backgroundtask_test PRIVATE ${CMAKE_SOURCE_DIR}/src)
+
+ecm_add_test(iniedit_test.cpp
+    TEST_NAME iniedit_test
+    LINK_LIBRARIES Qt6::Core Qt6::Test
+)
+target_include_directories(iniedit_test PRIVATE ${CMAKE_SOURCE_DIR}/src)

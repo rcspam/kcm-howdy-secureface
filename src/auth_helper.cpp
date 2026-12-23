@@ -7,12 +7,14 @@
 #include "auth_helper.h"
 #include "config.h"
 
+#include <QFile>
 #include <QProcess>
+#include <QSaveFile>
 #include <KAuth/HelperSupport>
 #include <KLocalizedString>
 #include <pwd.h>
 
-#include "mini/ini.h"
+#include "iniedit.h"
 
 KAuth::ActionReply AuthHelper::addfacemodel(const QVariantMap &args)
 {
@@ -61,8 +63,7 @@ KAuth::ActionReply AuthHelper::saveconfig(const QVariantMap &args)
     }
     KAuth::ActionReply errorReply = KAuth::ActionReply::HelperErrorReply();
 
-    mINI::INIFile file(HOWDY_CONFIG_FILE);
-    mINI::INIStructure ini;
+    IniEdit::Changes changes;
 
     for (auto i = args.constBegin() ; i != args.constEnd() ; ++i)
     {
@@ -73,15 +74,35 @@ KAuth::ActionReply AuthHelper::saveconfig(const QVariantMap &args)
             return errorReply;
         }
 
-        std::string groupName = lst[0].toStdString();
-        std::string keyName = lst[1].toStdString();
-        std::string value = i.value().toString().toStdString();
+        const QByteArray value = i.value().toString().toUtf8();
+        // a line break would let a value add settings of its own
+        if (value.contains('\n') || value.contains('\r') || i.key().contains(QLatin1Char('\n')))
+        {
+            errorReply.setErrorDescription(i18n("Invalid key format: %1", i.key()));
+            return errorReply;
+        }
 
-        ini[groupName][keyName] = value;
-
+        changes[lst[0].toUtf8()][lst[1].toUtf8()] = value;
     }
 
-    if (!file.write(ini)) {
+    // The file is read again here: only the changed values are written, over
+    // whatever it holds by now
+    QFile current(QStringLiteral(HOWDY_CONFIG_FILE));
+    if (!current.open(QIODevice::ReadOnly)) {
+        errorReply.setErrorDescription(i18n("Failed to write configuration file on disk"));
+        return errorReply;
+    }
+    const QByteArray before = current.readAll();
+    current.close();
+
+    const QByteArray after = IniEdit::withValues(before, changes);
+    if (after == before) {
+        return KAuth::ActionReply::SuccessReply();
+    }
+
+    // replaces the file in one step and keeps its permissions
+    QSaveFile file(QStringLiteral(HOWDY_CONFIG_FILE));
+    if (!file.open(QIODevice::WriteOnly) || file.write(after) != after.size() || !file.commit()) {
         errorReply.setErrorDescription(i18n("Failed to write configuration file on disk"));
         return errorReply;
     }
