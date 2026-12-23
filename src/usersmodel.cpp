@@ -30,11 +30,14 @@ UsersModel::UsersModel(QObject *parent) : QAbstractListModel(parent) {}
 int UsersModel::countModels(const QString &userName)
 {
     QFile file(QStringLiteral("%1/%2.dat").arg(QStringLiteral(HOWDY_MODELS_PATH), userName));
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+    if (!file.exists()) {
         return 0;
     }
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        return -1;
+    }
     const QJsonDocument document = QJsonDocument::fromJson(file.readAll());
-    return document.isArray() ? document.array().size() : 0;
+    return document.isArray() ? document.array().size() : -1;
 }
 
 void UsersModel::refreshModelCounts()

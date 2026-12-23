@@ -415,7 +415,8 @@ KCM.ScrollViewKCM {
                     }
                     QQC2.Label {
                         Layout.fillWidth: true
-                        text: userDelegate.modelCount > 0
+                        text: userDelegate.modelCount < 0 ? i18n("Unreadable face models")
+                              : userDelegate.modelCount > 0
                               ? i18np("%1 face model", "%1 face models", userDelegate.modelCount)
                               : i18n("No face model")
                         font: Kirigami.Theme.smallFont
@@ -493,10 +494,6 @@ KCM.ScrollViewKCM {
 
     Connections {
         target: kcm.facesModel
-
-        function onErrorCreateFacesModel(message) {
-            errorString = i18n("Error create faces model:") + "\n" + message
-        }
 
         function onErrorAction(message) {
             closeAllTheBoxes()

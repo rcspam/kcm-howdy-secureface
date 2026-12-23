@@ -25,6 +25,12 @@ public:
     QVariant headerData(int section, Qt::Orientation orientation, int role) const override;
 
     Q_PROPERTY(int rows READ rowCount NOTIFY modelUpdated)
+    // why the models of this user could not be read, empty when they were
+    Q_PROPERTY(QString error READ error NOTIFY modelUpdated)
+    Q_PROPERTY(QString fileName READ fileName NOTIFY modelUpdated)
+
+    QString error() const { return m_error; }
+    QString fileName() const { return m_file.fileName(); }
 
     Q_INVOKABLE void addFace(QString modelName);
     Q_INVOKABLE void addOtherFace(QString userName, QString modelName);
@@ -38,7 +44,6 @@ public:
 
 Q_SIGNALS:
 
-    void errorCreateFacesModel(QString message);
     void errorAction(QString message);
     void successAddFace();
     void authorizedForAddFace();
@@ -59,4 +64,5 @@ private:
 
     QList<FaceEntry> m_faces;
     QFile m_file;
+    QString m_error;
 };

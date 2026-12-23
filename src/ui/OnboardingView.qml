@@ -202,11 +202,6 @@ ColumnLayout {
                     buttonBack.enabled = false
                 }
 
-                function onErrorCreateFacesModel(message) {
-                    viewScanFacePreview.message = ""
-                    viewScanFace.faceScanStatus = viewScanFace.faceNotScanned
-                }
-
                 function onErrorAction(message) {
                     if (!onboardingView.StackLayout.isCurrentItem) return
                     viewScanFacePreview.message = ""

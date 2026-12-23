@@ -161,12 +161,14 @@ KCM.ScrollViewKCM {
             anchors.centerIn: parent
             width: parent.width - Kirigami.Units.largeSpacing * 4
             visible: facesList.count == 0
-            icon.name: "user-identity"
-            text: i18n("No face model yet")
-            explanation: page.isCurrentUser
+            readonly property bool unreadable: kcm.facesModel.error.length > 0
+            icon.name: unreadable ? "dialog-error" : "user-identity"
+            text: unreadable ? kcm.facesModel.error : i18n("No face model yet")
+            explanation: unreadable ? kcm.facesModel.fileName
+                         : page.isCurrentUser
                          ? i18n("Add a face model to unlock the screen by looking at the camera.")
                          : i18n("Add a face model so this account can be unlocked with its face.")
-            helpfulAction: addAction
+            helpfulAction: unreadable ? null : addAction
         }
     }
 }

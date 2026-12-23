@@ -191,9 +191,9 @@ msgstr "Échec de l'enregistrement des réglages :"
 msgid "Try Again"
 msgstr "Réessayer"
 
-#: ui/main.qml:493
-msgid "Error create faces model:"
-msgstr "Erreur de création de la liste des modèles :"
+#: ui/main.qml:413
+msgid "Unreadable face models"
+msgstr "Modèles de visage illisibles"
 
 #: ui/main.qml:507
 msgid "Capture error occurred:"

@@ -45,6 +45,7 @@ private:
         QString name;
         QString realName;
         QString avatar;
+        // -1 when the file cannot be read
         int modelCount = 0;
     };
 

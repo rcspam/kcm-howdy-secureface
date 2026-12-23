@@ -35,6 +35,7 @@ void FacesModel::Update()
         {
             facesModel->beginResetModel();
             facesModel->m_faces.clear();
+            facesModel->m_error.clear();
         }
         ~resetModelGuard()
         {
@@ -50,7 +51,7 @@ void FacesModel::Update()
     }
 
     if (!m_file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        Q_EMIT errorCreateFacesModel(i18n("Model file exists but cannot be opened"));
+        m_error = i18n("Model file exists but cannot be opened");
         return;
     }
 
@@ -59,7 +60,7 @@ void FacesModel::Update()
 
     QJsonDocument document = QJsonDocument::fromJson(fileContent.toUtf8());
     if (!document.isArray()) {
-        Q_EMIT errorCreateFacesModel(i18n("Invalid model file"));
+        m_error = i18n("Invalid model file");
         return;
     }
 
